@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="manifest.json">
+  <meta charset="UTF-8">
+  <title>Mente Extra</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="icon" href="logo.png">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+<div class="logo">
+
+  <div class="logoIcon">
+    <img src="logo.png" alt="logo">
+  </div>
+
+  <div>
+    <h2>Mente Extra</h2>
+    <span>Organize sua mente</span>
+  </div>
+
+</div>
+
+    <ul>
+      <li onclick="trocarPagina('inicio', this)" class="active">🏠 Início</li>
+      <li onclick="trocarPagina('notas', this)">📝 Notas</li>
+      <li onclick="trocarPagina('metas', this)">🎯 Metas</li>
+      <li onclick="trocarPagina('habitos', this)">🔥 Hábitos</li>
+    </ul>
+  </aside>
+
+  <main class="main">
+
+    <h1 id="tituloPagina">Início</h1>
+
+    <!-- DASHBOARD -->
+    <section id="inicio" class="pagina">
+    <div class="dashboard">
+
+  <div class="cardDash">
+    <h3>📝 Notas</h3>
+    <p id="totalNotas">0</p>
+  </div>
+
+  <div class="cardDash">
+    <h3>🎯 Metas</h3>
+    <p id="totalMetas">0</p>
+  </div>
+
+  <div class="cardDash">
+    <h3>🔥 Hábitos</h3>
+    <p id="totalHabitos">0</p>
+  </div>
+
+</div>
+
+<div class="progressoBox">
+  <h3>Progresso Geral</h3>
+  <div class="barra">
+    <div id="barraProgresso"></div>
+  </div>
+</div>
+    </section>
+
+    <!-- NOTAS -->
+    <section id="notas" class="pagina" style="display:none;">
+
+   <textarea id="inputNota" placeholder="Escreva sua nota"></textarea>
+<input type="date" id="notaData">
+      <button onclick="salvarNota()">Salvar</button>
+      <ul id="listaNotas"></ul>
+    </section>
+
+    <!-- METAS -->
+    <section id="metas" class="pagina" style="display:none;">
+      <input id="metaTexto" placeholder="Meta">
+<input id="metaTotal" type="number" placeholder="Total">
+<input id="metaPrazo" type="date">
+      <button onclick="criarMeta()">Criar</button>
+      <ul id="listaMetas"></ul>
+    </section>
+
+    <!-- HÁBITOS -->
+    <section id="habitos" class="pagina" style="display:none;">
+     <input id="habitoTexto" placeholder="Novo hábito">
+
+<input type="date" id="habitoData">
+      <button onclick="criarHabito()">Criar</button>
+      <ul id="listaHabitos"></ul>
+    </section>
+<footer class="footer">
+
+  Desenvolvido por Lucas • Mente Extra © 2026
+
+</footer>
+
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
